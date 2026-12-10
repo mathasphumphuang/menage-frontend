@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A] antialiased;
+  }
+}
+
+/* จัดคอลัมน์ตัวเลขเงินและเลขบิลให้ตรงกันทุกบรรทัด */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ตั้งค่าสำหรับการพิมพ์ใบงานผลิต (A4) และใบปะหน้าพัสดุให้สะอาด ไม่มี Sidebar/ปุ่มติดมา */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
